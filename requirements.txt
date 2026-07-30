@@ -1,0 +1,34 @@
+# Core LLM framework
+langchain==0.3.25
+langchain-openai==0.3.16
+langchain-community==0.3.24
+langgraph==0.4.7
+langchain-community
+langchain-google-genai
+langchain-groq
+langchain-text-splitters
+langchain-huggingface
+# Vector store and retrieval
+faiss-cpu==1.10.0
+rank-bm25==0.2.2
+sentence-transformers==4.1.0
+
+# Document loading
+pypdf==5.4.0
+unstructured==0.17.2
+
+# Gateway
+fastapi==0.115.12
+uvicorn==0.34.2
+httpx==0.28.1
+
+# Evaluation storage
+# (sqlite3 is built into Python — no extra install needed)
+
+pytest==8.3.5
+
+# Utilities
+python-dotenv==1.1.0
+rich==14.0.0        # pretty terminal output
+pydantic==2.11.4
+tiktoken==0.9.0     # token counting for cost estimation

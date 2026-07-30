@@ -1,0 +1,30 @@
+[project]
+name = "prep-rag-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "faiss-cpu==1.10.0",
+    "fastapi==0.115.12",
+    "httpx==0.28.1",
+    "langchain==0.3.25",
+    "langchain-community==0.3.24",
+    "langchain-google-genai>=2.1.12",
+    "langchain-groq>=0.3.8",
+    "langchain-huggingface>=0.3.1",
+    "langchain-openai==0.3.16",
+    "langchain-text-splitters>=0.3.11",
+    "langgraph==0.4.7",
+    "pydantic==2.11.4",
+    "pypdf==5.4.0",
+    "mcp>=1.6.0",
+    "python-dotenv==1.1.0",
+    "rank-bm25==0.2.2",
+    "rich==14.0.0",
+    "sentence-transformers==4.1.0",
+    "tiktoken==0.9.0",
+    "unstructured==0.17.2",
+    "uvicorn==0.34.2",
+    "pytest==8.3.5",
+]

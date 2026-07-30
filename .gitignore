@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+.pytest_cache/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.venv/
+venv/
+.env
+
+# Local databases 
+*.db
+*.db-journal
+
+evaluation/judge_cache.json
+
+.DS_Store
+.vscode/
+.idea/
+
+data/vectorstore/
