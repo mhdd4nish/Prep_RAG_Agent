@@ -1,0 +1,148 @@
+PLACEMENT PREP — INTERVIEW Q&A REFERENCE
+Agentic AI, Machine Learning, and Software Engineering
+Compiled for campus placements at Indian tech companies
+
+==========================================================
+TOPIC: RAG (Retrieval-Augmented Generation)
+==========================================================
+
+Q: What is RAG and why is it used instead of just prompting an LLM?
+A: RAG stands for Retrieval-Augmented Generation. It combines a retrieval
+system (like a vector database) with an LLM. Instead of relying on the model's
+training data, you first retrieve relevant documents from an external knowledge
+base and inject them into the prompt. This reduces hallucination, keeps
+information up to date without retraining, and lets you cite sources. It's
+used when you need the model to answer questions about specific, private, or
+recent information that wasn't in its training data.
+
+Q: What is a vector database and how does it work?
+A: A vector database stores data as high-dimensional numerical vectors
+(embeddings) and supports similarity search. You convert text to an embedding
+using a model like text-embedding-3-small, store those vectors, then at query
+time convert the question to an embedding and find the closest vectors using
+cosine similarity or Euclidean distance. FAISS is a popular open-source
+library for this. Unlike a SQL database that matches on exact values, a vector
+DB finds semantically similar content even with different wording.
+
+Q: What is the difference between dense retrieval and sparse retrieval?
+A: Dense retrieval (like FAISS with neural embeddings) converts text to
+continuous vectors capturing semantic meaning. It handles paraphrase well but
+can miss exact keyword matches. Sparse retrieval (like BM25) uses term
+frequency statistics — it excels at exact keyword matching but misses semantic
+similarity. Hybrid search combines both, using Reciprocal Rank Fusion to merge
+the result lists. This is best practice in production RAG systems because the
+two methods complement each other.
+
+Q: What is chunking and how do you choose chunk size?
+A: Chunking is splitting documents into smaller pieces before embedding them.
+Chunk size is a tradeoff: too small and each chunk lacks context; too large
+and you retrieve irrelevant information along with what you need. Common
+approaches include fixed-size chunking (e.g. 512 tokens with 50-token overlap),
+semantic chunking (splitting on paragraph or sentence boundaries), and
+recursive character splitting. The overlap prevents useful information from
+being cut at a chunk boundary.
+
+==========================================================
+TOPIC: LangChain and LangGraph
+==========================================================
+
+Q: What is LangChain and what problem does it solve?
+A: LangChain is a framework for building applications with LLMs. It provides
+abstractions for document loaders, text splitters, embeddings, vector stores,
+chains, and agents. The problem it solves is that building with raw LLM APIs
+involves a lot of boilerplate: loading PDFs, chunking text, managing prompts,
+chaining multiple LLM calls. LangChain gives you reusable components for all
+of this. Its main abstractions are: Runnables (composable units), Chains
+(sequences of Runnables), and Agents (LLMs that decide which tools to use).
+
+Q: What is LangGraph and how is it different from LangChain chains?
+A: LangGraph is a library built on top of LangChain for building stateful,
+multi-step agent workflows as graphs. A LangChain chain is a fixed linear
+sequence of steps. LangGraph uses a directed graph where nodes are processing
+steps and edges define control flow — including conditional edges that branch
+based on runtime state. This enables loops, retries, and multi-agent
+coordination. It uses a shared state object (a TypedDict) that flows through
+all nodes, which each node can read from and write to. This makes it much
+better for agentic applications that need to decide their own next step.
+
+Q: Explain conditional edges in LangGraph.
+A: Conditional edges in LangGraph are edges that dynamically route the graph
+to a different node based on the current state. Instead of always going to the
+same next node, you provide a routing function that inspects the state and
+returns the name of the next node to visit. For example, after an evaluation
+node, you might route to "retry" if the score is low, "advance" if it passes,
+or "end" if all topics are complete. This is the core mechanism that makes
+LangGraph loops and self-correction possible.
+
+==========================================================
+TOPIC: Overfitting and Regularisation
+==========================================================
+
+Q: What is overfitting and how do you detect it?
+A: Overfitting is when a model learns the training data too well, including
+its noise, and fails to generalise to new data. You detect it by comparing
+training accuracy vs validation accuracy: if training accuracy is much higher
+than validation accuracy (a large gap), the model is overfitting. You can also
+plot learning curves — if training loss keeps decreasing while validation loss
+starts increasing, that's overfitting.
+
+Q: What techniques prevent overfitting?
+A: The main techniques are:
+1. Regularisation — L1 (Lasso) adds absolute value of weights to the loss,
+   driving some weights to zero (feature selection). L2 (Ridge) adds squared
+   weights, shrinking all weights but keeping them non-zero.
+2. Dropout — randomly zeroing a fraction of neurons during training so the
+   network can't rely on any single neuron. Used in deep learning.
+3. Early stopping — monitor validation loss and stop training when it starts
+   increasing, even if training loss is still decreasing.
+4. Data augmentation — artificially expand training data with transformations.
+5. Cross-validation — k-fold CV gives a better estimate of generalisation.
+6. Simpler model — reduce parameters/layers (bias-variance tradeoff).
+
+==========================================================
+TOPIC: System Design Basics
+==========================================================
+
+Q: What is horizontal vs vertical scaling?
+A: Vertical scaling (scaling up) means adding more resources to an existing
+machine — more CPU, RAM, storage. It has a physical limit and a single point
+of failure. Horizontal scaling (scaling out) means adding more machines to a
+pool and distributing load across them with a load balancer. It's more
+fault-tolerant and theoretically unlimited but requires stateless services
+and more complex infrastructure.
+
+Q: What is a load balancer and why is it used?
+A: A load balancer distributes incoming network requests across multiple
+servers to prevent any single server from becoming a bottleneck. It also
+provides high availability — if one server fails, the load balancer routes
+traffic to the others. Common algorithms: round-robin, least connections,
+IP hash. Examples: AWS ALB, Nginx.
+
+Q: What is caching and when should you use it?
+A: Caching stores copies of frequently accessed data in a fast storage layer
+(like Redis or Memcached) so future requests can be served faster without
+hitting the database. Use it for data that is read frequently but changes
+rarely — session data, API responses, computed aggregates. Cache invalidation
+(deciding when to update or clear the cache) is the hard part. Common
+strategies: TTL (time-to-live), write-through, write-back.
+
+==========================================================
+TOPIC: Python OOP
+==========================================================
+
+Q: What is the difference between a class method and a static method in Python?
+A: A class method (@classmethod) receives the class itself as its first
+argument (cls) and can access or modify class-level state. It's often used
+as an alternative constructor. A static method (@staticmethod) receives no
+implicit first argument — it's just a regular function namespaced inside a
+class. Use it when the logic relates to the class conceptually but doesn't
+need access to the class or instance. An instance method (default) receives
+the instance (self) and can access instance and class state.
+
+Q: Explain Python decorators with an example.
+A: A decorator is a function that takes another function as input, wraps it
+with additional behaviour, and returns the wrapped function. They use the
+@syntax as syntactic sugar. Example: a timing decorator that logs how long a
+function takes. The wraps decorator from functools preserves the original
+function's metadata. Decorators are used extensively in frameworks like
+FastAPI (@app.get) and LangChain (@tool) to register functions.
