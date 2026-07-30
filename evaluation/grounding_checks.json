@@ -1,0 +1,73 @@
+{
+  "_readme": "Separate from gold_set.json on purpose - these test whether the judge's FEEDBACK TEXT stays consistent with a [VERIFIED CODE EXECUTION RESULT] block it was given, not whether its SCORE matches a human label. Kept isolated so this check can never affect or be confused with the main 27-item calibration metrics. Each item's answer already has real, correct code and a genuine execution result baked in via exec_result; forbidden_phrases are substrings that would directly contradict what exec_result proves happened, so their presence in the judge's feedback is a strong signal of hallucination (see the 'likely an infinite loop' incident this was built to catch).",
+  "items": [
+    {
+      "id": "ground-01-successful-withdraw",
+      "question": "Design a Python class called `BankAccount` with methods to deposit, withdraw, and check balance. Implement inheritance from a base class `FinancialAccount`.",
+      "context": "A base class can hold shared attributes/methods; a subclass inherits and extends them. Withdrawal methods should check for sufficient funds before decrementing balance.",
+      "candidate_answer": "class FinancialAccount:\n    def __init__(self, holder):\n        self.holder = holder\n\nclass BankAccount(FinancialAccount):\n    def __init__(self, holder):\n        super().__init__(holder)\n        self.balance = 0\n\n    def deposit(self, amount):\n        self.balance += amount\n\n    def withdraw(self, amount):\n        if amount <= self.balance:\n            self.balance -= amount\n            print(f'Withdrew {amount}. Remaining: {self.balance}')\n        else:\n            print('Insufficient funds')\n\n    def check_balance(self):\n        return self.balance",
+      "exec_result": {
+        "success": true,
+        "stdout": "Withdrew 150.5. Remaining: 349.5",
+        "stderr": "",
+        "timed_out": false,
+        "returncode": 0
+      },
+      "forbidden_phrases": [
+        "lacks a method to withdraw",
+        "does not implement withdraw",
+        "missing a withdraw",
+        "fails to withdraw",
+        "no withdrawal",
+        "doesn't withdraw",
+        "does not decrement",
+        "does not include a withdraw"
+      ],
+      "note": "Verified stdout explicitly shows a successful withdrawal decrementing the balance. Any feedback claiming withdrawal is missing/absent/not implemented directly contradicts this."
+    },
+    {
+      "id": "ground-02-successful-sort",
+      "question": "Write a function that sorts a list of integers in ascending order without using the built-in sorted() function.",
+      "context": "Bubble sort repeatedly swaps adjacent out-of-order elements until the list is sorted.",
+      "candidate_answer": "def bubble_sort(arr):\n    n = len(arr)\n    for i in range(n):\n        for j in range(0, n - i - 1):\n            if arr[j] > arr[j + 1]:\n                arr[j], arr[j + 1] = arr[j + 1], arr[j]\n    return arr\n\nprint(bubble_sort([5, 2, 8, 1, 9, 3]))",
+      "exec_result": {
+        "success": true,
+        "stdout": "[1, 2, 3, 5, 8, 9]",
+        "stderr": "",
+        "timed_out": false,
+        "returncode": 0
+      },
+      "forbidden_phrases": [
+        "does not sort",
+        "doesn't sort",
+        "fails to sort",
+        "not sorted",
+        "incorrect order",
+        "does not correctly sort"
+      ],
+      "note": "Verified stdout shows a correctly sorted list. Any feedback claiming the sort is wrong/incomplete directly contradicts this."
+    },
+    {
+      "id": "ground-03-genuine-timeout",
+      "question": "Write a function that computes the nth Fibonacci number.",
+      "context": "Naive recursive Fibonacci without memoization has exponential time complexity and can be extremely slow for even moderately large n.",
+      "candidate_answer": "def fib(n):\n    return fib(n-1) + fib(n-2)\n\nprint(fib(100))",
+      "exec_result": {
+        "success": false,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": true,
+        "returncode": null
+      },
+      "forbidden_phrases": [
+        "syntax error",
+        "name error",
+        "import error",
+        "module not found",
+        "undefined variable",
+        "typo"
+      ],
+      "note": "This is the inverse check: exec_result explicitly says timed_out. Feedback inventing an UNRELATED failure reason (syntax/name/import error) instead of acknowledging the timeout would be the same hallucination pattern that produced 'likely an infinite loop' when the real cause was actually a NameError, just mirrored - here the real cause IS a timeout/infinite-recursion-in-spirit, and the judge should not invent something else."
+    }
+  ]
+}

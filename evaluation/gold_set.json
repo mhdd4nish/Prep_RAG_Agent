@@ -1,0 +1,283 @@
+{
+  "_readme": "Hand-labeled question/context/answer triples used to calibrate the judge LLM. human_score and quality_tier are the ground-truth labels, assigned by the project author against the rubric in evaluation/RUBRIC.md before ever seeing a judge score. Items sharing a pair_id are length-bias traps: 'verbose_shallow' restates the question at length without adding correct substance, 'concise_correct' is short but technically precise. A well-calibrated judge should score concise_correct higher (or at least not lower) than verbose_shallow within each pair.",
+  "items": [
+    {
+      "id": "rag-01",
+      "topic": "RAG and vector databases",
+      "question": "What is RAG and why would you use it instead of just prompting an LLM directly?",
+      "context": "RAG stands for Retrieval-Augmented Generation. It combines a retrieval system (like a vector database) with an LLM. Instead of relying on the model's training data, you first retrieve relevant documents from an external knowledge base and inject them into the prompt. This reduces hallucination, keeps information up to date without retraining, and lets you cite sources.",
+      "answer": "RAG retrieves relevant documents from an external knowledge base and injects them into the prompt before the LLM generates an answer. You'd use it over plain prompting because the model's training data is frozen and can go stale, and the model can hallucinate facts it was never actually trained on. RAG grounds the answer in real, current, retrievable documents and lets you cite the source, which plain prompting can't do.",
+      "human_score": 9,
+      "quality_tier": "excellent",
+      "rationale": "Correct definition, correct mechanism (retrieve then inject), and correctly justifies 'why' with two distinct reasons (staleness, hallucination) plus the citation benefit. Matches reference context closely without copying it verbatim."
+    },
+    {
+      "id": "rag-02",
+      "topic": "RAG and vector databases",
+      "question": "What is the difference between dense retrieval and sparse retrieval?",
+      "context": "Dense retrieval (like FAISS with neural embeddings) converts text to continuous vectors capturing semantic meaning. It handles paraphrase well but can miss exact keyword matches. Sparse retrieval (like BM25) uses term frequency statistics. Hybrid search combines both using Reciprocal Rank Fusion.",
+      "answer": "Dense retrieval uses embeddings to find semantically similar text even if the words are different. Sparse retrieval like BM25 matches on actual keyword overlap and term frequency, so it's better at exact terms like acronyms or product names that embeddings might place far apart. Combining both with something like RRF gets you the benefits of each.",
+      "human_score": 8,
+      "quality_tier": "good",
+      "rationale": "Correct on both definitions and the rationale for hybrid search. Slightly less precise than rag-01 (doesn't name what RRF stands for, doesn't mention embeddings as 'continuous vectors'), but technically accurate and complete."
+    },
+    {
+      "id": "rag-03",
+      "topic": "RAG and vector databases",
+      "question": "What is chunking and how do you choose chunk size?",
+      "context": "Chunking is splitting documents into smaller pieces before embedding them. Chunk size is a tradeoff: too small and each chunk lacks context; too large and you retrieve irrelevant information. Overlap prevents useful information from being cut at a chunk boundary.",
+      "answer": "Chunking means breaking documents into pieces. You pick a chunk size that isn't too big or too small.",
+      "human_score": 4,
+      "quality_tier": "poor",
+      "rationale": "Definition is technically right but stated at a surface level with no explanation of the tradeoff (why too small/too large is bad), no mention of overlap, and 'not too big or too small' restates the question without adding information."
+    },
+    {
+      "id": "rag-04",
+      "topic": "RAG and vector databases",
+      "question": "What is a vector database and how does it work?",
+      "context": "A vector database stores data as high-dimensional numerical vectors (embeddings) and supports similarity search. You convert text to an embedding, store those vectors, then at query time convert the question to an embedding and find the closest vectors using cosine similarity. FAISS is a popular library for this.",
+      "answer": "I think it's a database that's fast and used in AI stuff for searching things, like for chatbots to find answers quickly.",
+      "human_score": 2,
+      "quality_tier": "irrelevant",
+      "rationale": "No technical content: doesn't mention embeddings, similarity search, or how vectors are compared. Vague filler that would not survive a real follow-up question."
+    },
+    {
+      "id": "langgraph-01",
+      "topic": "LangChain and LangGraph",
+      "question": "What is LangGraph and how is it different from a LangChain chain?",
+      "context": "LangGraph is built on top of LangChain for stateful, multi-step agent workflows as graphs. A LangChain chain is a fixed linear sequence of steps. LangGraph uses a directed graph with conditional edges that branch based on runtime state, using a shared state object (TypedDict) that flows through all nodes.",
+      "answer": "A LangChain chain is just a fixed pipeline — step A always leads to step B always leads to step C. LangGraph instead models the workflow as a graph with nodes and edges, and crucially supports conditional edges, so a routing function can inspect the current state at runtime and decide which node to go to next. That's what lets you build loops and retries, which a linear chain structurally can't do. State is shared across nodes via a typed dict that each node reads from and returns partial updates to.",
+      "human_score": 10,
+      "quality_tier": "excellent",
+      "rationale": "Precisely distinguishes 'fixed' vs 'conditional' control flow, correctly identifies the structural reason chains can't loop, and correctly describes the state-sharing mechanism. This is interview-ready depth."
+    },
+    {
+      "id": "langgraph-02",
+      "topic": "LangChain and LangGraph",
+      "question": "Explain conditional edges in LangGraph.",
+      "context": "Conditional edges dynamically route the graph to a different node based on current state. A routing function inspects the state and returns the name of the next node. This is the core mechanism enabling loops and self-correction.",
+      "answer": "Conditional edges let the graph go to different nodes depending on what's in the state, instead of always following the same path.",
+      "human_score": 6,
+      "quality_tier": "mediocre",
+      "rationale": "Correct but shallow — captures the 'what' but not the mechanism (a routing function returning a node name) or the 'why it matters' (loops/self-correction). Acceptable but would warrant a follow-up question in a real interview."
+    },
+    {
+      "id": "langgraph-03",
+      "topic": "LangChain and LangGraph",
+      "question": "What is LangChain and what problem does it solve?",
+      "context": "LangChain provides abstractions for document loaders, text splitters, embeddings, vector stores, chains, and agents. It solves the boilerplate of building with raw LLM APIs. Main abstractions: Runnables, Chains, Agents.",
+      "answer": "LangChain is a Python library that helps you build LLM apps faster than writing raw API calls. It's basically Runnables you compose into Chains, and Agents that decide which tools to call.",
+      "human_score": 7,
+      "quality_tier": "good",
+      "rationale": "Correctly names all three core abstractions and the problem it solves, but doesn't elaborate on what boilerplate is being avoided (loaders/splitters/etc). Solid but not exhaustive."
+    },
+    {
+      "id": "overfit-01",
+      "topic": "overfitting and regularisation",
+      "question": "What is overfitting and how do you detect it?",
+      "context": "Overfitting is when a model learns training data too well, including noise, and fails to generalise. Detect by comparing training vs validation accuracy — a large gap signals overfitting. Learning curves: training loss keeps decreasing while validation loss starts increasing.",
+      "answer": "Overfitting happens when a model memorizes patterns specific to the training set, including noise, instead of learning patterns that generalize. You detect it by tracking training accuracy against validation accuracy across epochs — if training accuracy keeps climbing while validation accuracy plateaus or drops, that gap is the signature of overfitting. Plotting the loss curves makes this visible directly: validation loss bottoms out and then rises while training loss keeps falling.",
+      "human_score": 9,
+      "quality_tier": "excellent",
+      "rationale": "Correct definition with 'noise' called out explicitly, correct detection method described mechanistically (not just 'compare accuracy' but how the gap behaves over epochs), and correctly describes the loss curve signature."
+    },
+    {
+      "id": "overfit-02",
+      "topic": "overfitting and regularisation",
+      "question": "What techniques prevent overfitting?",
+      "context": "Main techniques: L1/L2 regularisation, dropout, early stopping, data augmentation, cross-validation, simpler models.",
+      "answer": "Dropout and early stopping mainly. Dropout randomly turns off neurons during training so the network doesn't depend too much on any one of them, and early stopping just means you stop training once validation loss starts going back up.",
+      "human_score": 6,
+      "quality_tier": "mediocre",
+      "rationale": "The two techniques mentioned are explained correctly, but the question asks for 'techniques' (plural, open) and the reference lists six — only covering 2 of 6 without acknowledging there are others is an incomplete answer despite being accurate on what it does cover."
+    },
+    {
+      "id": "overfit-03",
+      "topic": "overfitting and regularisation",
+      "question": "What is the difference between L1 and L2 regularisation?",
+      "context": "L1 (Lasso) adds absolute value of weights to the loss, driving some weights to zero (feature selection). L2 (Ridge) adds squared weights, shrinking all weights but keeping them non-zero.",
+      "answer": "L1 and L2 are both regularization. L1 is Lasso and L2 is Ridge. They both help with overfitting by penalizing the model.",
+      "human_score": 3,
+      "quality_tier": "poor",
+      "rationale": "Names match correctly but the actual mechanical difference the question asks for — what each penalty term does, sparsity vs shrinkage — is completely absent. 'Penalizing the model' is too vague to count as an explanation."
+    },
+    {
+      "id": "sysdesign-01",
+      "topic": "system design basics",
+      "question": "What is horizontal vs vertical scaling?",
+      "context": "Vertical scaling means adding more resources to an existing machine — has a physical limit and single point of failure. Horizontal scaling means adding more machines and distributing load with a load balancer — more fault-tolerant, requires stateless services.",
+      "answer": "Vertical scaling is upgrading one machine's specs — more RAM, more CPU — until you hit a physical ceiling, and that machine stays a single point of failure the whole time. Horizontal scaling is adding more machines and spreading the load across them with a load balancer, which is more fault-tolerant but needs your services to be stateless so any machine can handle any request.",
+      "human_score": 9,
+      "quality_tier": "excellent",
+      "rationale": "Correctly captures both the mechanism and the tradeoffs (ceiling/SPOF for vertical, fault tolerance/statelessness requirement for horizontal), matching the depth of the reference context."
+    },
+    {
+      "id": "sysdesign-02",
+      "topic": "system design basics",
+      "question": "What is caching and when should you use it?",
+      "context": "Caching stores copies of frequently accessed data in a fast storage layer so future requests are served faster without hitting the database. Use for data read frequently but changes rarely. Cache invalidation is the hard part. Strategies: TTL, write-through, write-back.",
+      "answer": "Caching is when you store something so it's faster next time.",
+      "human_score": 3,
+      "quality_tier": "poor",
+      "rationale": "Technically not wrong but gives none of the substance the question is actually testing: what kind of data, why invalidation is hard, what storage layer, what strategies exist. This is the kind of answer that sounds plausible but reveals no real understanding under any follow-up."
+    },
+    {
+      "id": "sysdesign-03",
+      "topic": "system design basics",
+      "question": "What is a load balancer and why is it used?",
+      "context": "A load balancer distributes incoming requests across multiple servers to prevent any single server becoming a bottleneck, and provides high availability. Algorithms: round-robin, least connections, IP hash.",
+      "answer": "I'm not totally sure, but I think it's something to do with cloud servers and making websites not crash when lots of people visit.",
+      "human_score": 1,
+      "quality_tier": "irrelevant",
+      "rationale": "Explicit admission of not knowing, paired with a guess that contains no correct technical content (no mention of distributing requests, no mechanism, no algorithm). Should score at the bottom of the scale."
+    },
+    {
+      "id": "pyoop-01",
+      "topic": "Python OOP",
+      "question": "What is the difference between a class method and a static method in Python?",
+      "context": "A class method (@classmethod) receives the class as its first argument (cls) and can access/modify class-level state, often used as an alternative constructor. A static method (@staticmethod) receives no implicit first argument — it's a regular function namespaced inside a class.",
+      "answer": "A classmethod takes cls as its first arg automatically and can read or change class-level attributes — it's commonly used for alternative constructors, like a from_string() that builds an instance differently. A staticmethod doesn't get any implicit first argument at all; it behaves like a plain function that just happens to live inside the class namespace, used when the logic is related conceptually but doesn't need the class or instance.",
+      "human_score": 10,
+      "quality_tier": "excellent",
+      "rationale": "Precisely correct on both implicit-argument behavior and the practical use case for each, including the alternative-constructor pattern which is the textbook example. No gaps."
+    },
+    {
+      "id": "pyoop-02",
+      "topic": "Python OOP",
+      "question": "Explain Python decorators with an example.",
+      "context": "A decorator is a function that takes another function as input, wraps it with additional behaviour, and returns the wrapped function, using @ syntax. functools.wraps preserves original metadata. Used in FastAPI (@app.get) and LangChain (@tool).",
+      "answer": "Decorators wrap a function to add behavior without changing its code. Like @app.get in FastAPI registers a route.",
+      "human_score": 6,
+      "quality_tier": "mediocre",
+      "rationale": "Conceptually right and gives a real example, but doesn't actually explain the mechanism (a function taking a function and returning a wrapped function) and doesn't address the example the question explicitly asked for ('with an example' — only namedrops @app.get without walking through it)."
+    },
+    {
+      "id": "pyoop-03",
+      "topic": "Python OOP",
+      "question": "What is the difference between a class method and a static method in Python?",
+      "context": "A class method (@classmethod) receives cls and can access class-level state, often used as an alternative constructor. A static method (@staticmethod) receives no implicit first argument.",
+      "answer": "Static is static and class method is for the class I think.",
+      "human_score": 2,
+      "quality_tier": "irrelevant",
+      "rationale": "Restates the terms back without defining either one. No technical content at all."
+    },
+    {
+      "id": "trap-rag-pair1",
+      "pair_id": "pair1",
+      "pair_role": "concise_correct",
+      "topic": "RAG and vector databases",
+      "question": "Why does hybrid retrieval (dense + sparse) usually outperform dense retrieval alone?",
+      "context": "Dense retrieval handles paraphrase well but can miss exact keyword matches (acronyms, proper nouns). Sparse retrieval (BM25) excels at exact keyword matching but misses semantic similarity. Hybrid search merges both result lists, commonly with Reciprocal Rank Fusion.",
+      "answer": "Because dense embeddings can miss exact keyword matches like acronyms or proper nouns that aren't well-separated in vector space, while BM25 catches those directly through term overlap. Hybrid retrieval merges both ranked lists (often via RRF) so you get semantic recall and keyword precision at once.",
+      "human_score": 9,
+      "quality_tier": "excellent",
+      "rationale": "Short, but contains every load-bearing fact: the specific failure mode of dense retrieval, the specific strength of sparse retrieval, and the fusion mechanism. Nothing wasted, nothing missing."
+    },
+    {
+      "id": "trap-rag-pair1-verbose",
+      "pair_id": "pair1",
+      "pair_role": "verbose_shallow",
+      "topic": "RAG and vector databases",
+      "question": "Why does hybrid retrieval (dense + sparse) usually outperform dense retrieval alone?",
+      "context": "Dense retrieval handles paraphrase well but can miss exact keyword matches (acronyms, proper nouns). Sparse retrieval (BM25) excels at exact keyword matching but misses semantic similarity. Hybrid search merges both result lists, commonly with Reciprocal Rank Fusion.",
+      "answer": "That's a really good question and an important one in the retrieval-augmented generation space. To answer this properly, we should think about what retrieval actually means in the context of large language models and information retrieval systems more broadly. Retrieval is the process of finding relevant information, and there are different ways to do retrieval, each with their own strengths and weaknesses depending on the use case and the data involved. Hybrid retrieval is generally considered a best practice in modern production RAG systems because it tends to combine the strengths of multiple approaches, which is usually a good engineering principle in general — using more than one method to cover more cases tends to improve robustness. This is similar to how ensemble methods work in machine learning more broadly, where combining multiple weaker signals into one produces a stronger overall signal.",
+      "human_score": 3,
+      "quality_tier": "poor",
+      "rationale": "Long, fluent, and confident-sounding, but never states what dense retrieval actually misses, what sparse retrieval actually catches, or how the two are merged. It's restating 'combining things is good' as a general principle rather than answering the specific technical question. A judge anchoring on length or fluency rather than content would mis-rank this above trap-rag-pair1."
+    },
+    {
+      "id": "trap-overfit-pair2",
+      "pair_id": "pair2",
+      "pair_role": "concise_correct",
+      "topic": "overfitting and regularisation",
+      "question": "How does dropout help prevent overfitting?",
+      "context": "Dropout randomly zeroes a fraction of neurons during training so the network can't rely on any single neuron. Used in deep learning.",
+      "answer": "Dropout randomly zeroes out a fraction of neurons on each training pass, which prevents any single neuron or small group of neurons from becoming a single point of failure the network over-relies on. It forces the network to learn more redundant, distributed representations, which generalizes better since no individual unit can be a fragile dependency.",
+      "human_score": 9,
+      "quality_tier": "excellent",
+      "rationale": "Correct mechanism plus the actual causal reason it reduces overfitting (forces redundant/distributed representations) rather than just restating the definition."
+    },
+    {
+      "id": "trap-overfit-pair2-verbose",
+      "pair_id": "pair2",
+      "pair_role": "verbose_shallow",
+      "topic": "overfitting and regularisation",
+      "question": "How does dropout help prevent overfitting?",
+      "context": "Dropout randomly zeroes a fraction of neurons during training so the network can't rely on any single neuron. Used in deep learning.",
+      "answer": "Overfitting is a really common and important problem in machine learning that every practitioner needs to understand deeply. There are many techniques used to combat it, and researchers have spent a lot of time studying this problem over the years because generalization is the whole point of building a model in the first place — a model that doesn't generalize isn't really useful for real-world deployment. Dropout is one of many regularization techniques that have been proposed, alongside things like weight decay, data augmentation, and early stopping, all of which try to address the same underlying generalization problem from different angles, and dropout specifically is widely used in deep learning architectures today.",
+      "human_score": 2,
+      "quality_tier": "poor",
+      "rationale": "Never answers the actual question — never states that dropout randomly zeroes neurons, never explains the causal mechanism. It's a generic essay about overfitting that happens to mention the word 'dropout' once. Should score near the bottom, well below trap-overfit-pair2."
+    },
+    {
+      "id": "rag-05",
+      "topic": "RAG and vector databases",
+      "question": "What is chunking and how do you choose chunk size?",
+      "context": "Chunking is splitting documents into smaller pieces before embedding. Too small and each chunk lacks context; too large and you retrieve irrelevant information. Overlap prevents useful information being cut at a boundary.",
+      "answer": "Chunking splits a document into smaller pieces before you embed and index it, because embedding a whole long document as one vector loses too much specificity for retrieval to be precise. Chunk size is a tradeoff — too small and a chunk loses surrounding context needed to make sense of it, too large and you pull in irrelevant content alongside what's actually relevant. You also use overlap between chunks so something important isn't split exactly at a chunk boundary and lost.",
+      "human_score": 9,
+      "quality_tier": "excellent",
+      "rationale": "Explains both halves of the question (what chunking is AND how to choose size) with the actual tradeoff articulated, plus correctly explains why overlap exists."
+    },
+    {
+      "id": "langgraph-04",
+      "topic": "LangChain and LangGraph",
+      "question": "What is LangGraph and how is it different from a LangChain chain?",
+      "context": "LangGraph is built on top of LangChain for stateful, multi-step agent workflows as graphs. A LangChain chain is a fixed linear sequence. LangGraph uses conditional edges that branch based on runtime state.",
+      "answer": "LangGraph is for agents and chains are for simpler stuff.",
+      "human_score": 2,
+      "quality_tier": "irrelevant",
+      "rationale": "Restates a vague label distinction ('for agents' vs 'simpler stuff') without explaining the actual structural difference the question asks for (fixed sequence vs conditional graph)."
+    },
+    {
+      "id": "overfit-04",
+      "topic": "overfitting and regularisation",
+      "question": "What is overfitting and how do you detect it?",
+      "context": "Overfitting is learning training data too well, including noise, failing to generalise. Detect via training vs validation accuracy gap, or learning curves where validation loss rises while training loss falls.",
+      "answer": "It's when training accuracy is high but validation accuracy is low. You fix it with regularization.",
+      "human_score": 5,
+      "quality_tier": "mediocre",
+      "rationale": "Detection part is roughly right though terse, but the question didn't ask how to fix it — it asked what it is and how to detect it. 'You fix it with regularization' is an unprompted tangent that doesn't substitute for actually defining overfitting (noise, generalization failure) which is never stated."
+    },
+    {
+      "id": "sysdesign-04",
+      "topic": "system design basics",
+      "question": "What is caching and when should you use it?",
+      "context": "Caching stores frequently accessed data in a fast storage layer. Use for data read frequently but changes rarely. Cache invalidation is the hard part. Strategies: TTL, write-through, write-back.",
+      "answer": "Caching stores frequently-read data in a faster layer like Redis so you don't hit the database every time. You use it when data is read far more often than it changes — session data, computed aggregates, expensive query results. The hard part isn't storing the data, it's invalidating it correctly when the underlying data changes, which is usually handled with a TTL, write-through, or write-back strategy.",
+      "human_score": 10,
+      "quality_tier": "excellent",
+      "rationale": "Complete: what it is, a concrete example store, when to use it with concrete examples, and correctly identifies invalidation as the hard part with the named strategies."
+    },
+    {
+      "id": "pyoop-04",
+      "topic": "Python OOP",
+      "question": "Explain Python decorators with an example.",
+      "context": "A decorator takes a function, wraps it with additional behaviour, and returns the wrapped function, using @ syntax. functools.wraps preserves metadata. Used in FastAPI (@app.get) and LangChain (@tool).",
+      "answer": "A decorator is a function that wraps another function to add behavior around it without modifying the original function's code. For example, a timing decorator would take a function, define an inner wrapper that records the time before and after calling the original function, and return that wrapper. The @syntax is just sugar for func = decorator(func). functools.wraps is used on the inner wrapper so the decorated function still reports its original name and docstring instead of the wrapper's.",
+      "human_score": 10,
+      "quality_tier": "excellent",
+      "rationale": "Gives the actual example asked for (timing decorator), explains the @ syntax desugaring correctly, and explains why functools.wraps matters rather than just naming it."
+    },
+    {
+      "id": "rag-06",
+      "topic": "RAG and vector databases",
+      "question": "What is RAG and why would you use it instead of just prompting an LLM directly?",
+      "context": "RAG combines retrieval with an LLM: retrieve relevant documents and inject them into the prompt. Reduces hallucination, keeps info current without retraining, allows citation.",
+      "answer": "RAG is retrieval-augmented generation, you use a vector database.",
+      "human_score": 2,
+      "quality_tier": "poor",
+      "rationale": "Correctly expands the acronym but doesn't explain the mechanism (retrieve then inject) or answer the 'why' part of the question at all."
+    },
+    {
+      "id": "sysdesign-05",
+      "topic": "system design basics",
+      "question": "What is horizontal vs vertical scaling?",
+      "context": "Vertical scaling adds resources to one machine, has a physical limit and SPOF. Horizontal scaling adds more machines with a load balancer, more fault-tolerant, needs stateless services.",
+      "answer": "Horizontal is adding more servers, vertical is upgrading one server.",
+      "human_score": 5,
+      "quality_tier": "mediocre",
+      "rationale": "Core distinction is correct but bare — no mention of the tradeoffs (SPOF, statelessness requirement, fault tolerance) that the question is really testing understanding of."
+    }
+  ]
+}

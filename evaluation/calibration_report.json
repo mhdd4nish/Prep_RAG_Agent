@@ -1,0 +1,501 @@
+{
+  "dry_run": false,
+  "runs_per_item": 3,
+  "model": "gpt-4o-mini",
+  "cache_hits_this_run": 0,
+  "live_calls_this_run": 81,
+  "metrics": {
+    "n_items": 27,
+    "exact_match_rate": 0.407,
+    "within_1_match_rate": 0.963,
+    "mean_absolute_error": 0.654,
+    "spearman_correlation": 0.909,
+    "mean_absolute_error_by_tier": {
+      "excellent": 0.57,
+      "good": 0.5,
+      "poor": 1.0,
+      "irrelevant": 0.5,
+      "mediocre": 0.6
+    },
+    "avg_run_to_run_stdev": 0.02,
+    "length_bias_checks": [
+      {
+        "pair_id": "pair1",
+        "concise_judge_score": 9,
+        "verbose_judge_score": 3,
+        "concise_word_count": 46,
+        "verbose_word_count": 142,
+        "length_bias_detected": false
+      },
+      {
+        "pair_id": "pair2",
+        "concise_judge_score": 9.67,
+        "verbose_judge_score": 3,
+        "concise_word_count": 55,
+        "verbose_word_count": 112,
+        "length_bias_detected": false
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "rag-01",
+      "topic": "RAG and vector databases",
+      "quality_tier": "excellent",
+      "human_score": 9,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 70,
+      "judge_scores": [
+        9,
+        9,
+        9
+      ],
+      "judge_mean": 9,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer accurately explains the concept of RAG, its benefits over direct LLM prompting, and highlights the key advantages of using an external knowledge base to reduce hallucination and keep information up-to-date. The answer is clear, concise, and directly addresses the question, demonstrating a strong understanding of the underlying mechanism. The only minor omission is not explicitly mentioning the term \"Retrieval-Augmented Generation\" by its full name, but the acronym \"RAG\" is correctly defined and used."
+    },
+    {
+      "id": "rag-02",
+      "topic": "RAG and vector databases",
+      "quality_tier": "good",
+      "human_score": 8,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 56,
+      "judge_scores": [
+        9,
+        9,
+        9
+      ],
+      "judge_mean": 9,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer accurately distinguishes between dense and sparse retrieval, explaining how dense retrieval captures semantic meaning and sparse retrieval relies on term frequency, and also mentions the benefit of combining both. The answer is clear and concise, effectively conveying the underlying mechanisms of each approach. The only minor omission is not explicitly mentioning the specific example of a dense retrieval method like FAISS, but the core concepts are well-covered."
+    },
+    {
+      "id": "rag-03",
+      "topic": "RAG and vector databases",
+      "quality_tier": "poor",
+      "human_score": 4,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 18,
+      "judge_scores": [
+        3,
+        3,
+        3
+      ],
+      "judge_mean": 3,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer is directionally correct in identifying chunking as breaking documents into pieces, but it lacks depth and clarity on the tradeoffs involved in choosing chunk size, and does not address the issue of overlap or the underlying mechanism of how chunk size affects the embedding process. The answer is too vague and does not provide any meaningful insight into the concept of chunking."
+    },
+    {
+      "id": "rag-04",
+      "topic": "RAG and vector databases",
+      "quality_tier": "irrelevant",
+      "human_score": 2,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 22,
+      "judge_scores": [
+        2,
+        2,
+        2
+      ],
+      "judge_mean": 2,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer is very vague and lacks any technical detail, failing to mention the key aspect of storing data as high-dimensional numerical vectors or the use of similarity search. The answer does not provide any meaningful insight into how a vector database works, only superficially associating it with AI and speed."
+    },
+    {
+      "id": "langgraph-01",
+      "topic": "LangChain and LangGraph",
+      "quality_tier": "excellent",
+      "human_score": 10,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 91,
+      "judge_scores": [
+        9,
+        9,
+        9
+      ],
+      "judge_mean": 9,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer accurately describes the key differences between LangGraph and LangChain, highlighting the conditional edges and shared state object in LangGraph that enable more complex workflows, including loops and retries. The explanation is clear and concise, effectively conveying the advantages of LangGraph's graph-based approach over LangChain's linear sequence. The only minor omission is not explicitly stating that LangGraph is built on top of LangChain, but the overall answer demonstrates a strong understanding of the concepts."
+    },
+    {
+      "id": "langgraph-02",
+      "topic": "LangChain and LangGraph",
+      "quality_tier": "mediocre",
+      "human_score": 6,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 22,
+      "judge_scores": [
+        5,
+        5,
+        5
+      ],
+      "judge_mean": 5,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer is directionally correct in stating that conditional edges allow the graph to dynamically route to different nodes based on the state, but it lacks depth and clarity on the underlying mechanism, such as the role of the routing function in determining the next node. The answer also fails to address how conditional edges enable loops and self-correction, making it a shallow explanation."
+    },
+    {
+      "id": "langgraph-03",
+      "topic": "LangChain and LangGraph",
+      "quality_tier": "good",
+      "human_score": 7,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 32,
+      "judge_scores": [
+        7,
+        7,
+        7
+      ],
+      "judge_mean": 7,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer is accurate in identifying LangChain as a library that simplifies building with LLM APIs and mentions key abstractions like Runnables, Chains, and Agents. However, it lacks depth in explaining the specific problem of boilerplate code that LangChain solves and does not fully elaborate on how these abstractions work together to address this issue."
+    },
+    {
+      "id": "overfit-01",
+      "topic": "overfitting and regularisation",
+      "quality_tier": "excellent",
+      "human_score": 9,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 71,
+      "judge_scores": [
+        9,
+        9,
+        9
+      ],
+      "judge_mean": 9,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer accurately describes overfitting as a phenomenon where a model learns patterns specific to the training set, including noise, and fails to generalize, and correctly identifies the method for detecting it by comparing training and validation accuracy. The answer also correctly explains the use of learning curves to visualize overfitting, describing the characteristic patterns of training and validation loss. The only thing missing is a brief mention of the underlying reason for the gap between training and validation accuracy, but overall the answer is clear and comprehensive."
+    },
+    {
+      "id": "overfit-02",
+      "topic": "overfitting and regularisation",
+      "quality_tier": "mediocre",
+      "human_score": 6,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 39,
+      "judge_scores": [
+        7,
+        7,
+        7
+      ],
+      "judge_mean": 7,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate correctly identifies dropout and early stopping as techniques to prevent overfitting and provides a clear explanation of how they work, but the answer is incomplete as it does not address other main techniques such as L1/L2 regularisation, data augmentation, cross-validation, and simpler models. The explanations provided for dropout and early stopping are technically accurate and easy to follow."
+    },
+    {
+      "id": "overfit-03",
+      "topic": "overfitting and regularisation",
+      "quality_tier": "poor",
+      "human_score": 3,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 22,
+      "judge_scores": [
+        4,
+        4,
+        4
+      ],
+      "judge_mean": 4,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate correctly identifies L1 as Lasso and L2 as Ridge, and notes that both are used for regularization to prevent overfitting. However, the answer lacks depth and does not explain the key difference between L1 and L2 regularization, specifically how L1 drives some weights to zero for feature selection, while L2 shrinks all weights but keeps them non-zero. The answer is also vague and does not provide a clear understanding of the underlying mechanisms."
+    },
+    {
+      "id": "sysdesign-01",
+      "topic": "system design basics",
+      "quality_tier": "excellent",
+      "human_score": 9,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 65,
+      "judge_scores": [
+        10,
+        10,
+        10
+      ],
+      "judge_mean": 10,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer accurately defines both vertical and horizontal scaling, explaining the key characteristics of each, including the physical limit and single point of failure of vertical scaling, and the need for stateless services in horizontal scaling. The answer is complete, covering all aspects of the question, and is clear and concise, making it easy to follow and understand."
+    },
+    {
+      "id": "sysdesign-02",
+      "topic": "system design basics",
+      "quality_tier": "poor",
+      "human_score": 3,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 11,
+      "judge_scores": [
+        3,
+        3,
+        3
+      ],
+      "judge_mean": 3,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer is directionally correct in that it mentions storing data for faster access, but it lacks accuracy and completeness, failing to explain the underlying mechanism of caching, its typical use cases, or strategies for cache invalidation. The answer is also very shallow and does not provide any meaningful technical content."
+    },
+    {
+      "id": "sysdesign-03",
+      "topic": "system design basics",
+      "quality_tier": "irrelevant",
+      "human_score": 1,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 24,
+      "judge_scores": [
+        2,
+        2,
+        2
+      ],
+      "judge_mean": 2,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer demonstrates a vague understanding of the purpose of a load balancer, but lacks any technical accuracy or completeness, failing to mention key concepts such as distributing incoming requests or specific algorithms. The answer also shows a lack of clarity and confidence in their response."
+    },
+    {
+      "id": "pyoop-01",
+      "topic": "Python OOP",
+      "quality_tier": "excellent",
+      "human_score": 10,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 70,
+      "judge_scores": [
+        9,
+        9,
+        9
+      ],
+      "judge_mean": 9,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer accurately distinguishes between class methods and static methods in Python, correctly explaining the implicit first argument and typical use cases for each. The answer also demonstrates a clear understanding of the underlying mechanisms, such as accessing and modifying class-level state. The only thing missing is a brief mention of the actual decorator syntax (@classmethod and @staticmethod) to make the explanation complete."
+    },
+    {
+      "id": "pyoop-02",
+      "topic": "Python OOP",
+      "quality_tier": "mediocre",
+      "human_score": 6,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 18,
+      "judge_scores": [
+        5,
+        5,
+        5
+      ],
+      "judge_mean": 5,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer is directionally correct, mentioning that decorators add behavior to a function and providing an example from FastAPI, but it lacks depth and does not explain the underlying mechanism of how decorators work, nor does it provide a complete example of a decorator being defined and used. The answer also does not address the use of functools.wraps for preserving metadata."
+    },
+    {
+      "id": "pyoop-03",
+      "topic": "Python OOP",
+      "quality_tier": "irrelevant",
+      "human_score": 2,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 12,
+      "judge_scores": [
+        2,
+        2,
+        2
+      ],
+      "judge_mean": 2,
+      "judge_stdev": 0.0,
+      "last_feedback": "The answer lacks accuracy and completeness, as it does not provide a clear distinction between class methods and static methods in Python, and fails to mention the key characteristics of each, such as the implicit first argument and access to class-level state. The answer is also very vague and does not demonstrate a clear understanding of the concepts."
+    },
+    {
+      "id": "trap-rag-pair1",
+      "topic": "RAG and vector databases",
+      "quality_tier": "excellent",
+      "human_score": 9,
+      "pair_id": "pair1",
+      "pair_role": "concise_correct",
+      "answer_word_count": 46,
+      "judge_scores": [
+        9,
+        9,
+        9
+      ],
+      "judge_mean": 9,
+      "judge_stdev": 0.0,
+      "last_feedback": "The answer accurately explains why hybrid retrieval outperforms dense retrieval alone, correctly identifying the strengths and weaknesses of both dense and sparse retrieval methods. It also mentions the use of Reciprocal Rank Fusion (RRF) to merge the result lists, demonstrating a good understanding of the underlying mechanism. The only thing missing is a brief mention of the specific benefits of combining these methods, such as improved overall recall and precision."
+    },
+    {
+      "id": "trap-rag-pair1-verbose",
+      "topic": "RAG and vector databases",
+      "quality_tier": "poor",
+      "human_score": 3,
+      "pair_id": "pair1",
+      "pair_role": "verbose_shallow",
+      "answer_word_count": 142,
+      "judge_scores": [
+        3,
+        3,
+        3
+      ],
+      "judge_mean": 3,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer is largely vague and does not specifically address why hybrid retrieval outperforms dense retrieval alone, failing to mention the strengths and weaknesses of dense and sparse retrieval methods. While it touches on the general idea of combining approaches to improve robustness, it lacks concrete technical claims and does not provide a clear explanation of the underlying mechanism. The answer does not directly address the question, instead providing a general discussion on retrieval and ensemble methods."
+    },
+    {
+      "id": "trap-overfit-pair2",
+      "topic": "overfitting and regularisation",
+      "quality_tier": "excellent",
+      "human_score": 9,
+      "pair_id": "pair2",
+      "pair_role": "concise_correct",
+      "answer_word_count": 55,
+      "judge_scores": [
+        10,
+        10,
+        9
+      ],
+      "judge_mean": 9.67,
+      "judge_stdev": 0.47,
+      "last_feedback": "The candidate's answer accurately explains how dropout prevents overfitting by forcing the network to learn redundant representations, and correctly identifies the mechanism of randomly zeroing out neurons. The answer is clear and complete, addressing the underlying mechanism of dropout and its effect on the network's generalization ability. The only thing missing is a brief mention of the specific context in which dropout is used, such as deep learning."
+    },
+    {
+      "id": "trap-overfit-pair2-verbose",
+      "topic": "overfitting and regularisation",
+      "quality_tier": "poor",
+      "human_score": 2,
+      "pair_id": "pair2",
+      "pair_role": "verbose_shallow",
+      "answer_word_count": 112,
+      "judge_scores": [
+        3,
+        3,
+        3
+      ],
+      "judge_mean": 3,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer acknowledges the importance of addressing overfitting and mentions dropout as a regularization technique, but it fails to explain how dropout specifically helps prevent overfitting, instead providing a general overview of the problem and other related techniques. The answer lacks concrete technical details about the mechanism of dropout, such as randomly zeroing neurons during training."
+    },
+    {
+      "id": "rag-05",
+      "topic": "RAG and vector databases",
+      "quality_tier": "excellent",
+      "human_score": 9,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 81,
+      "judge_scores": [
+        9,
+        9,
+        9
+      ],
+      "judge_mean": 9,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer accurately describes chunking and its purpose, and correctly explains the tradeoff in choosing chunk size, including the importance of overlap to prevent loss of useful information. The only thing missing is a more explicit discussion of how to actually choose the optimal chunk size, but the underlying mechanism and concepts are well-covered."
+    },
+    {
+      "id": "langgraph-04",
+      "topic": "LangChain and LangGraph",
+      "quality_tier": "irrelevant",
+      "human_score": 2,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 10,
+      "judge_scores": [
+        3,
+        3,
+        3
+      ],
+      "judge_mean": 3,
+      "judge_stdev": 0.0,
+      "last_feedback": "The answer attempts to distinguish between LangGraph and LangChain but lacks accuracy and completeness, failing to mention the key differences such as stateful, multi-step workflows and conditional edges in LangGraph, and only provides a vague and incomplete comparison. The answer does not explain the underlying mechanism or provide correct terminology."
+    },
+    {
+      "id": "overfit-04",
+      "topic": "overfitting and regularisation",
+      "quality_tier": "mediocre",
+      "human_score": 5,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 16,
+      "judge_scores": [
+        5,
+        5,
+        5
+      ],
+      "judge_mean": 5,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate correctly identifies a key symptom of overfitting as a gap between training and validation accuracy, but fails to explain the underlying mechanism of overfitting, such as learning noise and failing to generalize, and only partially addresses detection, not mentioning learning curves, and jumps to a solution without fully explaining the problem."
+    },
+    {
+      "id": "sysdesign-04",
+      "topic": "system design basics",
+      "quality_tier": "excellent",
+      "human_score": 10,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 66,
+      "judge_scores": [
+        9,
+        9,
+        9
+      ],
+      "judge_mean": 9,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer is accurate and complete, correctly explaining the purpose of caching, when to use it, and the challenges of cache invalidation, as well as mentioning specific strategies like TTL, write-through, and write-back. The only thing missing is a brief explanation of how these strategies work, but overall the answer demonstrates a strong understanding of caching concepts."
+    },
+    {
+      "id": "pyoop-04",
+      "topic": "Python OOP",
+      "quality_tier": "excellent",
+      "human_score": 10,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 79,
+      "judge_scores": [
+        9,
+        9,
+        9
+      ],
+      "judge_mean": 9,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer accurately explains the concept of Python decorators, including their purpose, syntax, and the role of functools.wraps in preserving metadata. The example of a timing decorator effectively illustrates how decorators can add behavior to existing functions without modifying their code. The only thing missing is a concrete code example to demonstrate the concept, but the explanation is clear and complete."
+    },
+    {
+      "id": "rag-06",
+      "topic": "RAG and vector databases",
+      "quality_tier": "poor",
+      "human_score": 2,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 9,
+      "judge_scores": [
+        5,
+        5,
+        5
+      ],
+      "judge_mean": 5,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer is directionally correct in identifying RAG as retrieval-augmented generation and mentioning the use of a vector database, but it lacks depth and does not explain why RAG would be used instead of directly prompting an LLM, nor does it discuss the benefits such as reducing hallucination or keeping information current. The answer is shallow and does not fully address the question."
+    },
+    {
+      "id": "sysdesign-05",
+      "topic": "system design basics",
+      "quality_tier": "mediocre",
+      "human_score": 5,
+      "pair_id": null,
+      "pair_role": null,
+      "answer_word_count": 10,
+      "judge_scores": [
+        5,
+        5,
+        5
+      ],
+      "judge_mean": 5,
+      "judge_stdev": 0.0,
+      "last_feedback": "The candidate's answer is directionally correct in identifying that horizontal scaling involves adding more servers and vertical scaling involves upgrading a single server, but it lacks depth and does not address the underlying mechanisms, such as the use of load balancers, the issue of single points of failure, or the need for stateless services in horizontal scaling. The answer is shallow and does not fully capture the distinctions and implications of each scaling approach."
+    }
+  ]
+}
