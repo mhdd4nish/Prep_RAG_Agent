@@ -110,25 +110,20 @@ def make_llm(model_type: str = "eval") -> ChatOpenAI:
         max_retries=0,
     )
 
-def retrieve_question(state: AgentState) -> dict:
-    """Picks next topic from remaining topics, queries the hybrid retriever
-    (FAISS + BM25), and generates a question from the retrieved context. """
+def generate_question(topic: str, retriever: HybridRetriever, llm: ChatOpenAI) -> dict:
+    """Retrieves context for a topic and generates one interview question
+    from it. Pulled out of retrieve_question() so this exact logic can be
+    reused by evaluation/generate_training_data.py (synthetic data for
+    judge distillation) without duplicating - and risking drift from -
+    the prompt actually used in live sessions.
 
-    if not state["topics_remaining"]:
-        return {"next_action":"end"}
-    
-    topic = state["topics_remaining"][0]
-    console.print(f"\nTopics: {topic}")
-
-    check_access(state["session_id"], "retrieval", "retrieve_question")  # birthright, always granted - logged for a complete audit trail
-
-    retriever = get_retriever()
+    Returns {"question": str, "context": str, "question_expects_code": bool|None}.
+    """
     context_docs = retriever.get_relevant_documents(
         query=f"interview questions about {topic} for fresher positions in software / ML / AI engineer (whichever one is most suited)"
     )
     context = "\n\n".join([doc.page_content for doc in context_docs])
 
-    llm = make_llm("eval")
     prompt = ChatPromptTemplate.from_messages([
         ("system", (
             "You are a technical interview coach preparing a fresher engineer "
@@ -150,7 +145,7 @@ def retrieve_question(state: AgentState) -> dict:
         ("human", f"Topic: {topic}\n\nContext from documents:\n{context}")
     ])
     chain = prompt | llm
-    raw_output = chain.invoke({"topic" : topic, "context": context}).content.strip()
+    raw_output = chain.invoke({"topic": topic, "context": context}).content.strip()
 
     # Parse and strip the tag - it's a generation-time signal for the
     # graph's own routing logic, not something the candidate should see.
@@ -161,14 +156,38 @@ def retrieve_question(state: AgentState) -> dict:
     else:
         question = raw_output
 
+    return {
+        "question": question,
+        "context": context,
+        "question_expects_code": question_expects_code,
+    }
+
+
+def retrieve_question(state: AgentState) -> dict:
+    """Picks next topic from remaining topics, queries the hybrid retriever
+    (FAISS + BM25), and generates a question from the retrieved context. """
+
+    if not state["topics_remaining"]:
+        return {"next_action":"end"}
+    
+    topic = state["topics_remaining"][0]
+    console.print(f"\nTopics: {topic}")
+
+    check_access(state["session_id"], "retrieval", "retrieve_question")  # birthright, always granted - logged for a complete audit trail
+
+    retriever = get_retriever()
+    llm = make_llm("eval")
+    result = generate_question(topic, retriever, llm)
+    question = result["question"]
+
     console.print(Panel(question, title="Question", border_style="cyan"))
 
     return {
         "topic" : topic,
         "question": question,
-        "retrieved_context": context,
+        "retrieved_context": result["context"],
         "retry_count": state.get("retry_count", 0),
-        "question_expects_code": question_expects_code,
+        "question_expects_code": result["question_expects_code"],
     }
 
 

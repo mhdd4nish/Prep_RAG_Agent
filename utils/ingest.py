@@ -43,7 +43,7 @@ def load_documents() -> list:
         try:
             if name.lower().endswith(".pdf"):
                 loader = PyPDFLoader(path)
-            elif name.lower().endswith(".txt", ".md"):
+            elif name.lower().endswith((".txt", ".md")):
                 loader = TextLoader(path, encoding="utf-8")
             else:
                 console.print(f"Skipping unsupported file: {name}")

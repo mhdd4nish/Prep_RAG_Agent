@@ -1,0 +1,28 @@
+services:
+  gateway:
+    build: .
+    env_file: .env
+    # Bound to localhost only: the gateway holds provider API keys and has
+    # no auth, so it must never be reachable from the public internet.
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - vectorstore:/app/data/vectorstore
+    restart: unless-stopped
+
+  # Interactive CLI session:  docker compose run --rm app
+  app:
+    build: .
+    env_file: .env
+    environment:
+      GATEWAY_BASE_URL: http://gateway:8000
+    volumes:
+      - vectorstore:/app/data/vectorstore
+    depends_on: [gateway]
+    stdin_open: true
+    tty: true
+    command: python main.py
+    profiles: ["cli"]
+
+volumes:
+  vectorstore:
